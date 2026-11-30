@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AHAD TOOL KIT</title>
+<meta name="theme-color" content="#080b10">
+<style>
+:root{--bg:#080b10;--panel:#111720;--panel2:#151e29;--line:#263342;--text:#f4f7fb;--muted:#9ba9b8;--accent:#54a7ff;--green:#53e0b0;--danger:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#142438 0,transparent 35%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:95px}
+header{position:sticky;top:0;z-index:5;padding:16px 18px;background:#080b10dc;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:1.5px}.brand span{color:var(--accent)}.pill{font-size:11px;color:var(--green);border:1px solid #53e0b044;padding:6px 9px;border-radius:99px}
+main{max-width:900px;margin:auto;padding:20px 16px}.hero{padding:25px 20px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(135deg,#15283b,#111720 65%);box-shadow:0 18px 50px #0005;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{font-size:28px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.5}.notice{display:none;margin-top:15px;padding:12px 14px;border:1px solid #54a7ff55;background:#54a7ff12;border-radius:14px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}h2{font-size:18px;margin:0}.search{width:100%;padding:14px 16px;border-radius:15px;border:1px solid var(--line);background:#101720;color:white;outline:none;margin-top:18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tool{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#151e29,#0e141c);padding:16px;min-height:112px;text-align:left;color:var(--text);cursor:pointer;transition:transform .2s,border-color .2s}.tool:active{transform:scale(.97)}.tool:hover{border-color:#54a7ff88}.ico{font-size:22px;margin-bottom:12px}.tool b{display:block;font-size:14px}.tool small{color:var(--muted);display:block;margin-top:5px}
+.panel{display:none;margin-top:18px;border:1px solid var(--line);border-radius:22px;padding:18px;background:var(--panel)}.panel.active{display:block;animation:rise .25s ease}.panel h3{margin:0 0 14px}.field,textarea,select{width:100%;border:1px solid var(--line);background:#090f16;color:white;padding:13px;border-radius:13px;margin:7px 0 12px;font:inherit;outline:none}.field:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:95px;resize:vertical}.btn{border:0;border-radius:13px;padding:12px 16px;background:var(--accent);color:#06101b;font-weight:750;cursor:pointer;margin:4px 5px 4px 0}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d13;border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:12px;color:#dce9f8;min-height:42px}
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0a0f16df;backdrop-filter:blur(22px);border-top:1px solid #ffffff14}
+.navinner{display:flex;width:min(520px,100%);gap:8px}.navbtn{flex:1;background:transparent;border:0;color:var(--muted);padding:10px;border-radius:14px;font-weight:700}.navbtn.active{color:white;background:#54a7ff20}.page{display:none}.page.active{display:block}.maintenance{display:none;text-align:center;padding:55px 20px}.footer{text-align:center;color:#647386;font-size:11px;margin:28px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand">AHAD <span>TOOL KIT</span></div><div class="pill">● ONLINE</div></header>
+<main>
+<section id="maintenance" class="maintenance"><div style="font-size:42px">🛠️</div><h1>We'll be back soon</h1><p class="muted" id="maintMsg">Website is under maintenance.</p></section>
+<div id="app">
+<section id="homePage" class="page active">
+<div class="hero"><h1 id="siteName">AHAD TOOL KIT</h1><p class="muted">A collection of useful tools in one simple place.</p><div class="notice" id="notice"></div></div>
+<div class="sectionhead"><h2>Quick access</h2><span class="muted" id="toolCount">13 tools</span></div>
+<input id="search" class="search" placeholder="Search tools..." oninput="renderTools()">
+<div class="grid" id="toolGrid"></div>
+</section>
+<section id="toolsPage" class="page">
+<div class="sectionhead"><h2>All tools</h2></div><input class="search" id="search2" placeholder="Find a tool..." oninput="document.getElementById('search').value=this.value;renderTools()"><div class="grid" id="toolGrid2"></div>
+</section>
+<section id="settingsPage" class="page">
+<div class="hero"><h1>Settings</h1><p class="muted">AHAD TOOL KIT • Simple tools, smooth experience.</p><p id="channelText" class="muted"></p><button class="btn" onclick="openChannel()">Open channel</button></div>
+</section>
+<div class="panel" id="toolPanel"><h3 id="panelTitle">Tool</h3><div id="panelBody"></div><button class="btn" onclick="closeTool()">Close</button></div>
+</div><div class="footer">MADE WITH CARE • AHAD MODZ</div>
+</main>
+<nav><div class="navinner"><button class="navbtn active" onclick="showPage('homePage',this)">⌂<br>Home</button><button class="navbtn" onclick="showPage('toolsPage',this)">▦<br>Tools</button><button class="navbtn" onclick="showPage('settingsPage',this)">⚙<br>Settings</button></div></nav>
+<script>
+const DB='https://ahad-project-d739c-default-rtdb.firebaseio.com/toolkit';
+const tools=[
+['repeat','🔁','Text Repeater','Repeat text multiple times'],['currency','💱','Live Currency Converter','Convert currencies'],['compress','🖼️','Image Compressor','Resize and compress an image'],['ip','🌐','IP Inspector','View public IP information'],['whatsapp','💬','WhatsApp Chat','Open a WhatsApp chat'],['age','🎂','Age Calculator','Calculate age from date'],['percent','％','Percentage Calculator','Calculate percentages'],['password','🔐','Password Generator','Generate a random password'],['case','🔠','Text Case Converter','Change text case'],['qr','▦','QR Generator','Create a QR code'],['glitch','⚡','Glitch Text','Decorate text'],['words','📝','Word Counter','Count words and characters'],['speech','🔊','Text to Speech','Read text aloud']
+];
+let config={name:'AHAD TOOL KIT',channel:'',notice:'',maint:false,msg:'Website is under maintenance.',off:{}};
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('toolPanel').classList.remove('active')}
+function renderTools(){let q=(document.getElementById('search').value||'').toLowerCase();let list=tools.filter(t=>!config.off?.[t[0]]&&(t[2]+' '+t[3]).toLowerCase().includes(q));let html=list.map(t=>`<button class="tool" onclick="openTool('${t[0]}')"><div class="ico">${t[1]}</div><b>${t[2]}</b><small>${t[3]}</small></button>`).join('');document.getElementById('toolGrid').innerHTML=html;document.getElementById('toolGrid2').innerHTML=html;document.getElementById('toolCount').textContent=list.length+' tools'}
+function field(id,ph,type='text'){return `<input class="field" id="${id}" type="${type}" placeholder="${ph}">`}
+function area(id,ph){return `<textarea id="${id}" placeholder="${ph}"></textarea>`}
+function action(label,fn){return `<button class="btn" onclick="${fn}">${label}</button>`}
+function openTool(id){let t=tools.find(x=>x[0]===id);if(!t)return;document.getElementById('panelTitle').textContent=t[2];let b='';
+switch(id){
+case'repeat':b=area('v','Enter text')+field('n','Repeat count','number')+action('Repeat','doRepeat()');break;
+case'currency':b=field('amount','Amount','number')+field('from','From currency (e.g. USD)')+field('to','To currency (e.g. PKR)')+action('Convert','doCurrency()');break;
+case'compress':b='<input class="field" id="imgfile" type="file" accept="image/*">'+field('quality','Quality 0.1 - 1','number')+action('Compress image','doCompress()');break;
+case'ip':b=action('Check my IP','doIP()');break;
+case'whatsapp':b=field('phone','Phone number with country code')+area('msg','Message (optional)')+action('Open WhatsApp','doWhatsApp()');break;
+case'age':b=field('date','Date of birth','date')+action('Calculate age','doAge()');break;
+case'percent':b=field('part','Value')+field('whole','Total')+action('Calculate','doPercent()');break;
+case'password':b=field('plen','Length (8–64)','number')+action('Generate','doPassword()');break;
+case'case':b=area('v','Enter text')+action('UPPERCASE','doCase(1)')+action('lowercase','doCase(2)')+action('Title Case','doCase(3)')+action('Sentence case','doCase(4)');break;
+case'qr':b=area('v','Text or URL for QR')+action('Generate QR','doQR()');break;
+case'glitch':b=area('v','Enter text')+action('Generate','doGlitch()');break;
+case'words':b=area('v','Enter or paste text')+action('Count','doWords()');break;
+case'speech':b=area('v','Text to speak')+action('Speak','doSpeech()')+action('Stop','speechSynthesis.cancel()');break;
+}
+document.getElementById('panelBody').innerHTML=b;document.getElementById('toolPanel').classList.add('active');document.getElementById('toolPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function out(v){let el=document.getElementById('out');if(!el){el=document.createElement('div');el.id='out';el.className='result';document.getElementById('panelBody').appendChild(el)}el.textContent=v}
+function closeTool(){document.getElementById('toolPanel').classList.remove('active')}
+function doRepeat(){let n=Math.max(1,Math.min(5000,+document.getElementById('n').value||1));out(Array(n).fill(document.getElementById('v').value).join('\n'))}
+async function doCurrency(){try{let a=+amount.value, f=from.value.trim().toUpperCase(),t=to.value.trim().toUpperCase();if(!a||!f||!t)throw Error('Enter amount and currency codes');let r=await fetch(`https://api.frankfurter.app/latest?amount=${a}&from=${f}&to=${t}`);let j=await r.json();out(JSON.stringify(j.rates||j,null,2))}catch(e){out('Conversion unavailable. Check currency codes and internet connection.')}}
+async function doCompress(){let file=imgfile.files[0];if(!file)return out('Choose an image first');let q=Math.max(.1,Math.min(1,+quality.value||.7));let im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(blob=>{let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='compressed-image.jpg';a.click();out(`Original: ${(file.size/1024).toFixed(1)} KB\nCompressed: ${(blob.size/1024).toFixed(1)} KB`)},'image/jpeg',q);URL.revokeObjectURL(url)};im.src=url}
+async function doIP(){try{let j=await(await fetch('https://ipapi.co/json/')).json();out(`IP: ${j.ip}\nCity: ${j.city}\nRegion: ${j.region}\nCountry: ${j.country_name}\nISP: ${j.org}`)}catch(e){out('Could not retrieve IP information.')}}
+function doWhatsApp(){let p=phone.value.replace(/\D/g,'');if(!p)return out('Enter a phone number');window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg.value),'_blank')}
+function doAge(){let d=new Date(date.value);if(!date.value||d>new Date())return out('Enter a valid past date');let n=new Date();let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),day=n.getDate()-d.getDate();if(day<0){m--;day+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}out(`${y} years, ${m} months, ${day} days`)}
+function doPercent(){let p=Number(part.value),w=Number(whole.value);if(!w)return out('Total must not be zero');out(`${(p/w*100).toFixed(2)}%`)}
+function doPassword(){let n=Math.max(8,Math.min(64,+plen.value||16)),s='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';let a=new Uint32Array(n);crypto.getRandomValues(a);out(Array.from(a,x=>s[x%s.length]).join(''))}
+function doCase(k){let s=v.value;out(k===1?s.toUpperCase():k===2?s.toLowerCase():k===3?s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):s.charAt(0).toUpperCase()+s.slice(1).toLowerCase())}
+function doQR(){let s=v.value;if(!s)return out('Enter text first');out('QR code:');let im=document.createElement('img');im.alt='QR code';im.style.cssText='width:210px;display:block;margin-top:12px;border-radius:12px';im.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(s);document.getElementById('out').appendChild(im)}
+function doGlitch(){let s=v.value;let marks=['̴','̷','̶','͟','̸','̵'];out([...s].map(c=>c+(c===' '?'':marks[Math.floor(Math.random()*marks.length)])).join(''))}
+function doWords(){let s=v.value.trim();out(`Words: ${s?s.split(/\s+/).length:0}\nCharacters: ${v.value.length}\nCharacters (no spaces): ${v.value.replace(/\s/g,'').length}`)}
+function doSpeech(){let s=v.value;if(!s)return out('Enter text first');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(s))}
+function openChannel(){if(config.channel)window.open(config.channel,'_blank')}
+async function loadConfig(){try{let r=await fetch(DB+'/config.json');if(r.ok){let c=await r.json();if(c)config={...config,...c}}}catch(e){}document.getElementById('siteName').textContent=config.name||'AHAD TOOL KIT';document.title=config.name||'AHAD TOOL KIT';let n=document.getElementById('notice');n.style.display=config.notice?'block':'none';n.textContent=config.notice||'';document.getElementById('maintMsg').textContent=config.msg||'Website is under maintenance.';document.getElementById('channelText').textContent=config.channel?'Official channel available in settings.':'No channel link added.';document.getElementById('app').style.display=config.maint?'none':'block';document.getElementById('maintenance').style.display=config.maint?'block':'none';renderTools()}
+loadConfig();setInterval(loadConfig,20000);
+</script></body></html>
